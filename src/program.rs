@@ -326,11 +326,11 @@ impl Program {
     /// Tokens `i..j` as written, one space between where there was any.
     pub fn text(&self, i: usize, j: usize) -> String {
         let mut s = String::new();
-        for k in i..j.min(self.toks.len()) {
-            if k > i && self.toks[k].ws {
+        for (k, t) in self.toks.iter().enumerate().take(j).skip(i) {
+            if k > i && t.ws {
                 s.push(' ');
             }
-            s.push_str(&self.toks[k].text);
+            s.push_str(&t.text);
         }
         s
     }

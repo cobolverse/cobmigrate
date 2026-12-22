@@ -56,12 +56,12 @@ pub const ONE_WORD_STATEMENTS: &[&str] = &[
 pub fn check(s: &mut Sink) {
     cards(s);
     let p = s.p;
-    for i in 0..p.toks.len() {
-        match p.toks[i].kind {
+    for (i, t) in p.toks.iter().enumerate() {
+        match t.kind {
             TokKind::Exec => exec(s, i),
             TokKind::Literal => literal(s, i),
             TokKind::Word => words(s, i),
-            TokKind::Pic if p.toks[i].up.contains('G') && !p.toks[i].up.contains(['X', '9']) => dbcs(s, i),
+            TokKind::Pic if t.up.contains('G') && !t.up.contains(['X', '9']) => dbcs(s, i),
             _ => {}
         }
     }
