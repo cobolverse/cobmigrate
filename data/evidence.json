@@ -1,0 +1,3371 @@
+{
+ "changes": {
+  "ebcdic-literal": "the original only means what it says on an EBCDIC machine",
+  "exhibit": "gcobol prints A=005 where GnuCOBOL and the rewrite print A = 005",
+  "perform-until-exit": "gcobol 16 skips the loop",
+  "set-if": "GnuCOBOL's $IF doesn't see the level 78 and takes the wrong branch"
+ },
+ "compilers": {
+  "gcobol": "gcobol-16 (Ubuntu 16-20260322-1ubuntu1.1) 16.0.1 20260322 (experimental) [trunk r16-8246-g569ace1fa50]",
+  "gnucobol": "cobc (GnuCOBOL) 3.2.0"
+ },
+ "not_zos": {
+  "assign-ddname": "both open a file called UT-S-INFILE; z/OS opens the DD name INFILE",
+  "ebcdic-literal": "both compare with @, and store letters that aren't digits"
+ },
+ "rules": {
+  "alter": {
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "second\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "second\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "second\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "second\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "second\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "second\n",
+     "rc": 0
+    }
+   }
+  },
+  "apply-write-only": {
+   "before": {
+    "cobol2014": {
+     "error": "missing file description for FILE F",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected NAME, expecting COMMIT",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected NAME, expecting COMMIT",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected NAME, expecting COMMIT",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    }
+   }
+  },
+  "argument-access": {
+   "before": {
+    "cobol2014": {
+     "error": "unknown device 'ARGUMENT-NUMBER'; it may exist in another dialect",
+     "ok": false
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "0\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "0\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "0\n",
+     "rc": 0
+    }
+   }
+  },
+  "assign-ddname": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    }
+   }
+  },
+  "assign-dynamic": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "ASSIGN EXTERNAL/DYNAMIC does not conform to COBOL 2014",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected DYNAMIC",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected DYNAMIC",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected DYNAMIC",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    }
+   }
+  },
+  "assign-external": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "ASSIGN EXTERNAL/DYNAMIC does not conform to COBOL 2014",
+     "ok": false
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    }
+   }
+  },
+  "binary-long-long": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "five\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "five\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "five\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "five\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "five\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "five\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "five\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "‘BINARY-LONG-LONG’ requires ‘-dialect mf or gnu’ [-Wbinary-long-long]",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "‘BINARY-LONG-LONG’ requires ‘-dialect mf or gnu’ [-Wbinary-long-long]",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "five\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "five\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "error": "syntax error, unexpected Identifier",
+     "ok": false
+    },
+    "gnucobol-mf": {
+     "error": "syntax error, unexpected Identifier",
+     "ok": false
+    }
+   }
+  },
+  "call-convention": {
+   "before": {
+    "cobol2014": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected >>CALL-CONVENTION, expecting end of file",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected >>CALL-CONVENTION, expecting end of file",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected >>CALL-CONVENTION, expecting end of file",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    }
+   }
+  },
+  "call-giving": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "error": "‘CALL ... GIVING’ requires ‘-dialect mf or gnu’ [-Wcall-giving]",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "‘CALL ... GIVING’ requires ‘-dialect mf or gnu’ [-Wcall-giving]",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    }
+   }
+  },
+  "call-literal": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "abc02de\n07\nxyz04fg\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "abc02de\n07\nxyz04fg\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "abc02de\n07\nxyz04fg\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "abc02de\n07\nxyz04fg\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "abc02de\n07\nxyz04fg\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "abc02de\n07\nxyz04fg\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "abc02de\n07\nxyz04fg\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "ok": true,
+     "out": "abc02de\n07\nxyz04fg\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "error": "cannot pass ‘abc’ BY REFERENCE [-Wcall-literal]",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "cannot pass ‘abc’ BY REFERENCE [-Wcall-literal]",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "abc02de\n07\nxyz04fg\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "abc02de\n07\nxyz04fg\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "abc02de\n07\nxyz04fg\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "abc02de\n07\nxyz04fg\n",
+     "rc": 0
+    }
+   }
+  },
+  "cbl-options": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "invalid indicator 'R' at column 7",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "stray indicator 'R' (0x52): \"      RITH(EXTEND),TRUNC(BIN)\"",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "stray indicator 'R' (0x52): \"      RITH(EXTEND),TRUNC(BIN)\"",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "stray indicator 'R' (0x52): \"      RITH(EXTEND),TRUNC(BIN)\"",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "error": "invalid indicator 'R' at column 7",
+     "ok": false
+    },
+    "gnucobol-mf": {
+     "error": "invalid indicator 'R' at column 7",
+     "ok": false
+    }
+   }
+  },
+  "cbl-routine": {
+   "after": {
+    "cobol2014": {
+     "error": "AFTER phrase in CONTINUE statement does not conform to COBOL 2014",
+     "ok": false
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "ADA b\nada b\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "ADA b\nada b\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "ADA b\nada b\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "ADA b\nada b\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "ADA b\nada b\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "ADA b\nada b\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "ok": true,
+     "out": "ADA b\nada b\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "error": "cannot pass ‘ ’ BY REFERENCE [-Wcall-literal]",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "cannot pass ‘ ’ BY REFERENCE [-Wcall-literal]",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "ld returned 1 exit status",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "ADA b\nada b\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "ADA b\nada b\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "ADA b\nada b\n",
+     "rc": 0
+    }
+   }
+  },
+  "chaining": {
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier, expecting end of file or . or Identifier (Area A)",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected NAME, expecting '.'",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected NAME, expecting '.'",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected NAME, expecting '.'",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    }
+   }
+  },
+  "command-line": {
+   "before": {
+    "cobol2014": {
+     "error": "unknown device 'COMMAND-LINE'; it may exist in another dialect",
+     "ok": false
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "read\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "read\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "read\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "read\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "read\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "read\n",
+     "rc": 0
+    }
+   }
+  },
+  "comp-5": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "    -6\n    12\n06\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "    -6\n    12\n06\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "    -6\n    12\n06\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "    -6\n    12\n06\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "    -6\n    12\n06\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "    -6\n    12\n06\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "    -6\n    12\n06\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier",
+     "ok": false
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "    -6\n    12\n06\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "    -6\n    12\n06\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "    -6\n    12\n06\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "    -6\n    12\n06\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "    -6\n    12\n06\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "    -6\n    12\n06\n",
+     "rc": 0
+    }
+   }
+  },
+  "comp-6": {
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "‘COMP-6’ requires ‘-dialect mf or gnu’ [-Wcomp-6]",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "‘COMP-6’ requires ‘-dialect mf or gnu’ [-Wcomp-6]",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "005\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "005\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "005\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "005\n",
+     "rc": 0
+    }
+   }
+  },
+  "comp-n": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "1.5 2.25 -00012 0009\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "1.5 2.25 -00012 0009\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "1.5 2.25 -00012 0009\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "1.5 2.25 -00012 0009\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "1.5 2.25 -00012 0009\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "1.5 2.25 -00012 00009\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "1.5 2.25 -00012 0009\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier",
+     "ok": false
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "1.5 2.25 -00012 0009\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "1.5 2.25 -00012 0009\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "1.5 2.25 -00012 0009\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "1.5 2.25 -00012 0009\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "1.5 2.25 -00012 00009\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "1.5 2.25 -00012 0009\n",
+     "rc": 0
+    }
+   }
+  },
+  "comp-x": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "     70000\n        66\n      1234\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "     70000\n        66\n      1234\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "     70000\n        66\n      1234\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "     70000\n        66\n      1234\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "     70000\n        66\n      1234\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "     70000\n        66\n      1234\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "     70000\n        66\n      1234\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "‘alphanumeric PICTURE with numeric USAGE’ requires ‘-dialect mf or gnu’ [-Wcomp-x]",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "‘alphanumeric PICTURE with numeric USAGE’ requires ‘-dialect mf or gnu’ [-Wcomp-x]",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "numeric type SMALL VALUE 'A' requires numeric VALUE",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "     70000\n        66\n      1234\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "     70000\n        66\n      1234\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "     70000\n        66\n      1234\n",
+     "rc": 0
+    }
+   }
+  },
+  "dbcs": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "invalid PICTURE character 'G'",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "PICTURE: ‘G’: invalid character",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "PICTURE: ‘G’: invalid character",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "PICTURE: ‘G’: invalid character",
+     "ok": false
+    },
+    "gnucobol": {
+     "error": "invalid PICTURE character 'G'",
+     "ok": false
+    },
+    "gnucobol-ibm": {
+     "error": "invalid PICTURE character 'G'",
+     "ok": false
+    },
+    "gnucobol-mf": {
+     "error": "invalid PICTURE character 'G'",
+     "ok": false
+    }
+   }
+  },
+  "display-at": {
+   "before": {
+    "cobol2014": {
+     "error": "AT clause does not conform to COBOL 2014",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected AT",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected AT",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected AT",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Name:end of program, please press a key to exit\r",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Name:end of program, please press a key to exit\r",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Name:end of program, please press a key to exit\r",
+     "rc": 0
+    }
+   }
+  },
+  "ebcdic-literal": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "blank\n123\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "blank\n123\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "blank\n123\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "blank\n123\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "blank\n123\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "blank\n123\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "blank\n123\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "ok": true,
+     "out": "not blank\nnot digits\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "not blank\nnot digits\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "not blank\nnot digits\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "not blank\nnot digits\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "not blank\nnot digits\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "not blank\nnot digits\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "not blank\nnot digits\n",
+     "rc": 0
+    }
+   }
+  },
+  "entry-point": {
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Literal, expecting SECTION or .",
+     "ok": false
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    }
+   }
+  },
+  "examine": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "00002\n00002ZZCABC\nQQCABC\nQQ ABC\n----BC\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "00002\n00002ZZCABC\nQQCABC\nQQ ABC\n----BC\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "00002\n00002ZZCABC\nQQCABC\nQQ ABC\n----BC\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "00002\n00002ZZCABC\nQQCABC\nQQ ABC\n----BC\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "00002\n00002ZZCABC\nQQCABC\nQQ ABC\n----BC\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "00002\n00002ZZCABC\nQQCABC\nQQ ABC\n----BC\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "00002\n00002ZZCABC\nQQCABC\nQQ ABC\n----BC\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected EXAMINE",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected EXAMINE",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected EXAMINE",
+     "ok": false
+    },
+    "gnucobol": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "00002\n00002ZZCABC\nQQCABC\nQQ ABC\n----BC\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "00002\n00002ZZCABC\nQQCABC\nQQ ABC\n----BC\n",
+     "rc": 0
+    }
+   }
+  },
+  "exec-cics": {
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected NAME, expecting '.'",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected NAME, expecting '.'",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected NAME, expecting '.'",
+     "ok": false
+    },
+    "gnucobol": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gnucobol-ibm": {
+     "error": "'EXEC' is a reserved word, but isn't supported",
+     "ok": false
+    },
+    "gnucobol-mf": {
+     "error": "'EXEC' is a reserved word, but isn't supported",
+     "ok": false
+    }
+   }
+  },
+  "exec-dli": {
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected NAME, expecting '.'",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected NAME, expecting '.'",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected NAME, expecting '.'",
+     "ok": false
+    },
+    "gnucobol": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gnucobol-ibm": {
+     "error": "'EXEC' is a reserved word, but isn't supported",
+     "ok": false
+    },
+    "gnucobol-mf": {
+     "error": "'EXEC' is a reserved word, but isn't supported",
+     "ok": false
+    }
+   }
+  },
+  "exec-other": {
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected NAME, expecting '.'",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected NAME, expecting '.'",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected NAME, expecting '.'",
+     "ok": false
+    },
+    "gnucobol": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gnucobol-ibm": {
+     "error": "'EXEC' is a reserved word, but isn't supported",
+     "ok": false
+    },
+    "gnucobol-mf": {
+     "error": "'EXEC' is a reserved word, but isn't supported",
+     "ok": false
+    }
+   }
+  },
+  "exec-sql": {
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected NAME, expecting '.'",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected NAME, expecting '.'",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected NAME, expecting '.'",
+     "ok": false
+    },
+    "gnucobol": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gnucobol-ibm": {
+     "error": "'EXEC' is a reserved word, but isn't supported",
+     "ok": false
+    },
+    "gnucobol-mf": {
+     "error": "'EXEC' is a reserved word, but isn't supported",
+     "ok": false
+    }
+   }
+  },
+  "exhibit": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "A = 005 B(2) = q \nA = 005 text A = 005\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "A = 005 B(2) = q \nA = 005 text A = 005\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "A = 005 B(2) = q \nA = 005 text A = 005\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "A = 005 B(2) = q \nA = 005 text A = 005\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "A = 005 B(2) = q \nA = 005 text A = 005\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "A = 005 B(2) = q \nA = 005 text A = 005\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "A = 005 B(2) = q \nA = 005 text A = 005\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "A=005 B(2)=q \nA=005 text A=005\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "A=005 B(2)=q \nA=005 text A=005\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "A=005 B(2)=q \nA=005 text A=005\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "A = 005 B (2) = q \nA = 005 text A = 005\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "A = 005 B (2) = q \nA = 005 text A = 005\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "A = 005 B (2) = q \nA = 005 text A = 005\n",
+     "rc": 0
+    }
+   }
+  },
+  "exit-alone": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "2\n22\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "2\n22\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "2\n22\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "2\n22\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "2\n22\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "2\n22\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "2\n22\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "ok": true,
+     "out": "2\n22\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "error": "EXIT is invalid here",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "EXIT is invalid here",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "EXIT is invalid here",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "2\n22\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "2\n22\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "2\n22\n",
+     "rc": 0
+    }
+   }
+  },
+  "fd-clauses": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier, expecting EXTERNAL or GLOBAL",
+     "ok": false
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "hello     \n",
+     "rc": 0
+    }
+   }
+  },
+  "goback-value": {
+   "after": {
+    "cobol2014": {
+     "error": "'RETURN-CODE' is not defined",
+     "ok": false
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 5
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 5
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 5
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 5
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 5
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 5
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "RETURNING/GIVING not allowed for non-returning runtime elements",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected GIVING",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected GIVING",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected GIVING",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 5
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 5
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 5
+    }
+   }
+  },
+  "hex-number": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "00255\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "00255\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "00255\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "00255\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "00255\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "00255\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "00255\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "ok": true,
+     "out": "00255\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "error": "DATA-ITEM 'H' not found",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "DATA-ITEM 'H' not found",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "DATA-ITEM 'H' not found",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "00255\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "00255\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "00255\n",
+     "rc": 0
+    }
+   }
+  },
+  "id-paragraphs": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "AUTHOR does not conform to COBOL 2014",
+     "ok": false
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    }
+   }
+  },
+  "json-xml-generate": {
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected GENERATE, expecting SECTION or .",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected GENERATE, expecting '.'",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected GENERATE, expecting '.'",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected GENERATE, expecting '.'",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "{\"REC\":{\"NAME\":\"ada\"}}                  \n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "{\"REC\":{\"NAME\":\"ada\"}}                  \n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "{\"REC\":{\"NAME\":\"ada\"}}                  \n",
+     "rc": 0
+    }
+   }
+  },
+  "le-call": {
+   "before": {
+    "cobol2014": {
+     "ok": true,
+     "out": "",
+     "rc": 1
+    },
+    "gcobol": {
+     "error": "ld returned 1 exit status",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "ld returned 1 exit status",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "ld returned 1 exit status",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "",
+     "rc": 1
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "",
+     "rc": 1
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "",
+     "rc": 1
+    }
+   }
+  },
+  "length-of": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "12\n08\nfour\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "12\n08\nfour\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "12\n08\nfour\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "12\n08\nfour\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "12\n08\nfour\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "12\n08\nfour\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "12\n08\nfour\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "ok": true,
+     "out": "12\n08\nfour\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "error": "‘LENGTH OF’ requires ‘-dialect ibm or mf or gnu’ [-Wlength-of]",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "12\n08\nfour\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "12\n08\nfour\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "12\n08\nfour\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "12\n08\nfour\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "12\n08\nfour\n",
+     "rc": 0
+    }
+   }
+  },
+  "level-78": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "57777abc       |\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "57777abc       |\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "57777abc       |\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "57777abc       |\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "57777abc       |\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "57777abc       |\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "57777abc       |\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "78 VALUE does not conform to COBOL 2014",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "‘LEVEL 78’ requires ‘-dialect mf or gnu’ [-Wlevel-78]",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "‘LEVEL 78’ requires ‘-dialect mf or gnu’ [-Wlevel-78]",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "05 ROW-TEXT is not part of an 01 record",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "57777abc       |\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "57777abc       |\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "57777abc       |\n",
+     "rc": 0
+    }
+   }
+  },
+  "library-include": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "book\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "book\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "book\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "book\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "book\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "book\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "book\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Word or Literal, expecting .",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected '+'",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected '+'",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected '+'",
+     "ok": false
+    },
+    "gnucobol": {
+     "error": "syntax error, unexpected Word or Literal, expecting .",
+     "ok": false
+    },
+    "gnucobol-ibm": {
+     "error": "syntax error, unexpected Word or Literal, expecting .",
+     "ok": false
+    },
+    "gnucobol-mf": {
+     "error": "syntax error, unexpected Word or Literal, expecting .",
+     "ok": false
+    }
+   }
+  },
+  "listing-control": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "123\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "123\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "123\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "123\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "123\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "123\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "123\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "PROCEDURE DIVISION header missing",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "‘EJECT’ requires ‘-dialect ibm’ [-Wcobol-eject]",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "123\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "error": "‘EJECT’ requires ‘-dialect ibm’ [-Wcobol-eject]",
+     "ok": false
+    },
+    "gnucobol": {
+     "error": "PROCEDURE DIVISION header missing",
+     "ok": false
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "123\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "123\n",
+     "rc": 0
+    }
+   }
+  },
+  "note-statement": {
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected NOTE",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected NOTE",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected NOTE",
+     "ok": false
+    },
+    "gnucobol": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gnucobol-ibm": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gnucobol-mf": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    }
+   }
+  },
+  "on-count": {
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected ON",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected ON",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected ON",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected ON",
+     "ok": false
+    },
+    "gnucobol": {
+     "error": "syntax error, unexpected ON",
+     "ok": false
+    },
+    "gnucobol-ibm": {
+     "error": "syntax error, unexpected ON",
+     "ok": false
+    },
+    "gnucobol-mf": {
+     "error": "syntax error, unexpected ON",
+     "ok": false
+    }
+   }
+  },
+  "operator-space": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "not three\nnot more\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "not three\nnot more\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "not three\nnot more\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "not three\nnot more\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "not three\nnot more\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "not three\nnot more\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "not three\nnot more\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "ok": true,
+     "out": "not three\nnot more\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "error": "‘missing separator space’ requires ‘-dialect mf or gnu’ [-Woperator-space]",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "‘missing separator space’ requires ‘-dialect mf or gnu’ [-Woperator-space]",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "not three\nnot more\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "not three\nnot more\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "not three\nnot more\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "not three\nnot more\n",
+     "rc": 0
+    }
+   }
+  },
+  "otherwise": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "other\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "other\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "other\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "other\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "other\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "other\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "other\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "'OTHERWISE' is not defined",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected OTHERWISE",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected OTHERWISE",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected OTHERWISE",
+     "ok": false
+    },
+    "gnucobol": {
+     "error": "'OTHERWISE' is not defined",
+     "ok": false
+    },
+    "gnucobol-ibm": {
+     "error": "'OTHERWISE' is not defined",
+     "ok": false
+    },
+    "gnucobol-mf": {
+     "error": "'OTHERWISE' is not defined",
+     "ok": false
+    }
+   }
+  },
+  "perform-until-exit": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "3\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "3\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "3\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "3\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "3\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "3\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "3\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "ok": true,
+     "out": "3\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "0\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "0\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "0\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "3\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "3\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "3\n",
+     "rc": 0
+    }
+   }
+  },
+  "procedure-pointer": {
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "‘PROCEDURE-POINTER’ requires ‘-dialect ibm or mf or gnu’ [-Wprocedure-pointer]",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "ran\n",
+     "rc": 0
+    }
+   }
+  },
+  "remarks": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "REMARKS does not conform to COBOL 2014",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected NAME, expecting end of file",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected NAME, expecting end of file",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected NAME, expecting end of file",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    }
+   }
+  },
+  "return-code": {
+   "before": {
+    "cobol2014": {
+     "error": "'RETURN-CODE' is not defined",
+     "ok": false
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 3
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 3
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 3
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 3
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 3
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 3
+    }
+   }
+  },
+  "service": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected SERVICE RELOAD",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected SERVICE RELOAD",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected SERVICE RELOAD",
+     "ok": false
+    },
+    "gnucobol": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gnucobol-ibm": {
+     "error": "'SERVICE' is a reserved word, but isn't supported",
+     "ok": false
+    },
+    "gnucobol-mf": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    }
+   }
+  },
+  "set-directive": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "error": "stray indicator '$' (0x24): \"      $SET ANS85 NOTRUNC\"",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "stray indicator '$' (0x24): \"      $SET ANS85 NOTRUNC\"",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "CDF error: no such variable 'NOTRUNC'",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "1\n",
+     "rc": 0
+    }
+   }
+  },
+  "set-if": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "big      \n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "big      \n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "big      \n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "big      \n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "big      \n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "big      \n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "big      \n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "78 VALUE does not conform to COBOL 2014",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "stray indicator '$' (0x24): \"      $IF BIG-TABLES = 1\"",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "stray indicator '$' (0x24): \"      $IF BIG-TABLES = 1\"",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "CDF error: no such variable 'BIG-TABLES'",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "small    \n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "small    \n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "small    \n",
+     "rc": 0
+    }
+   }
+  },
+  "special-register": {
+   "before": {
+    "cobol2014": {
+     "error": "'CURRENT-DATE' is not defined",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "DATA-ITEM 'CURRENT-DATE' not found",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "DATA-ITEM 'CURRENT-DATE' not found",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "DATA-ITEM 'CURRENT-DATE' not found",
+     "ok": false
+    },
+    "gnucobol": {
+     "error": "'CURRENT-DATE' is not defined",
+     "ok": false
+    },
+    "gnucobol-ibm": {
+     "error": "'CURRENT-DATE' is not defined",
+     "ok": false
+    },
+    "gnucobol-mf": {
+     "error": "'CURRENT-DATE' is not defined",
+     "ok": false
+    }
+   }
+  },
+  "stop-run-value": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 3
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 3
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 3
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 3
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 3
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 3
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 3
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 3
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected numeric literal",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected numeric literal",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected numeric literal",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 3
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 3
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "done\n",
+     "rc": 3
+    }
+   }
+  },
+  "tally": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "00002\nmore than one\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "00002\nmore than one\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "00002\nmore than one\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "00002\nmore than one\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "00002\nmore than one\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "00002\nmore than one\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "00002\nmore than one\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "'TALLY' is not defined",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "DATA-ITEM 'TALLY' not found",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected NAME, expecting FOR",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "DATA-ITEM 'TALLY' not found",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "00002\nmore than one\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "00002\nmore than one\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "00002\nmore than one\n",
+     "rc": 0
+    }
+   }
+  },
+  "thread-local": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "12\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "12\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "12\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "12\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "12\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "12\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "12\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "PROCEDURE DIVISION header missing",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected NAME",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected NAME",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected NAME",
+     "ok": false
+    },
+    "gnucobol": {
+     "error": "PROCEDURE DIVISION header missing",
+     "ok": false
+    },
+    "gnucobol-ibm": {
+     "error": "syntax error, unexpected Identifier (Area A)",
+     "ok": false
+    },
+    "gnucobol-mf": {
+     "error": "'THREAD-LOCAL-STORAGE' is a reserved word, but isn't supported",
+     "ok": false
+    }
+   }
+  },
+  "trace": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected READY",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected READY",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected READY",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "2\n",
+     "rc": 0
+    }
+   }
+  },
+  "transform": {
+   "after": {
+    "cobol2014": {
+     "ok": true,
+     "out": "XYCXYC\nXY XY \n",
+     "rc": 0
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "XYCXYC\nXY XY \n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "XYCXYC\nXY XY \n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "XYCXYC\nXY XY \n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "XYCXYC\nXY XY \n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "XYCXYC\nXY XY \n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "XYCXYC\nXY XY \n",
+     "rc": 0
+    }
+   },
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gcobol": {
+     "error": "syntax error, unexpected TRANSFORM",
+     "ok": false
+    },
+    "gcobol-ibm": {
+     "error": "syntax error, unexpected TRANSFORM",
+     "ok": false
+    },
+    "gcobol-mf": {
+     "error": "syntax error, unexpected TRANSFORM",
+     "ok": false
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "XYCXYC\nXY XY \n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "XYCXYC\nXY XY \n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "XYCXYC\nXY XY \n",
+     "rc": 0
+    }
+   }
+  },
+  "xml-parse": {
+   "before": {
+    "cobol2014": {
+     "error": "syntax error, unexpected Identifier, expecting SECTION or .",
+     "ok": false
+    },
+    "gcobol": {
+     "ok": true,
+     "out": "START-OF-ELEMENT              \nCONTENT-CHARACTERS            \nEND-OF-ELEMENT                \n",
+     "rc": 0
+    },
+    "gcobol-ibm": {
+     "ok": true,
+     "out": "START-OF-ELEMENT              \nCONTENT-CHARACTERS            \nEND-OF-ELEMENT                \n",
+     "rc": 0
+    },
+    "gcobol-mf": {
+     "ok": true,
+     "out": "START-OF-ELEMENT              \nCONTENT-CHARACTERS            \nEND-OF-ELEMENT                \n",
+     "rc": 0
+    },
+    "gnucobol": {
+     "ok": true,
+     "out": "START-OF-DOCUMENT\nEND-OF-INPUT\n",
+     "rc": 0
+    },
+    "gnucobol-ibm": {
+     "ok": true,
+     "out": "START-OF-DOCUMENT\nEND-OF-INPUT\n",
+     "rc": 0
+    },
+    "gnucobol-mf": {
+     "ok": true,
+     "out": "START-OF-DOCUMENT\nEND-OF-INPUT\n",
+     "rc": 0
+    }
+   }
+  }
+ }
+}

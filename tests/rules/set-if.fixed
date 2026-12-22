@@ -1,0 +1,15 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 BIG-TABLES CONSTANT AS 1.
+       >>DEFINE BIG-TABLES AS 1
+       >>IF BIG-TABLES = 1
+       01 TBL PIC X(9) VALUE "big".
+       >>ELSE
+       01 TBL PIC X(9) VALUE "small".
+       >>END-IF
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           DISPLAY TBL
+           STOP RUN.

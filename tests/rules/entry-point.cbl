@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9 VALUE 2.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           DISPLAY A.
+           ENTRY "OTHERWAY".
+           STOP RUN.

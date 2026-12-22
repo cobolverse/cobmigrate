@@ -1,0 +1,30 @@
+[package]
+name = "cobmigrate"
+version = "0.1.0"
+edition = "2021"
+description = "Finds Micro Focus-only and IBM-only COBOL and rewrites it in portable COBOL"
+license = "MIT"
+repository = "https://github.com/cobolverse/cobmigrate"
+keywords = ["cobol", "migration", "lint", "portability", "mainframe"]
+exclude = ["web/"]
+
+[workspace]
+members = ["web/wasm"]
+
+[lib]
+name = "cobmigrate"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cobmigrate"
+path = "src/main.rs"
+
+[dependencies]
+cobfront = { git = "https://github.com/cobolverse/cobfront", rev = "a9465c3", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1

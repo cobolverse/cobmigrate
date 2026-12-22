@@ -1,0 +1,14 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       TITLE "WORK AREAS"
+       01 A PIC 9 VALUE 1.
+           EJECT
+       01 B PIC 9 VALUE 2.
+           SKIP1
+       01 C PIC 9 VALUE 3.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           DISPLAY A B C
+           STOP RUN.

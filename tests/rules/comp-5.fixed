@@ -1,0 +1,19 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 REC.
+           05 A BINARY-LONG VALUE -7.
+           05 B BINARY-SHORT UNSIGNED VALUE 12.
+       01 E PIC -(5)9.
+       01 L PIC 99.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           ADD 1 TO A
+           MOVE A TO E
+           DISPLAY E
+           MOVE B TO E
+           DISPLAY E
+           MOVE FUNCTION LENGTH(REC) TO L
+           DISPLAY L
+           STOP RUN.

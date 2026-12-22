@@ -1,0 +1,12 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A PIC 9(3) VALUE 5.
+       01 TBL.
+           05 B PIC X(2) OCCURS 2 VALUE "q".
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           DISPLAY "A = " A " B(2) = " B(2)
+           DISPLAY "A = " A " " "text" " A = " A
+           STOP RUN.

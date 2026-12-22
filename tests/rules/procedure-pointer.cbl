@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 P PROCEDURE-POINTER.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           SET P TO NULL
+           DISPLAY "ran"
+           STOP RUN.

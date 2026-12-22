@@ -1,0 +1,201 @@
+{
+ "compilers": {
+  "gnucobol": "cobc (GnuCOBOL) 3.2.0",
+  "gcobol": "gcobol-16 (Ubuntu 16-20260322-1ubuntu1.1) 16.0.1 20260322 (experimental) [trunk r16-8246-g569ace1fa50]"
+ },
+ "projects": [
+  {
+   "name": "CobolCraft",
+   "about": "a Minecraft server in GnuCOBOL, with Micro Focus extensions",
+   "repo": "https://github.com/meyfa/CobolCraft",
+   "commit": "e8c420df7a901b51b10c70bc08b56af7310d00f2",
+   "license": "MIT",
+   "files": 251,
+   "lines": 26237,
+   "with_findings": 123,
+   "rules": {
+    "call-literal": 321,
+    "binary-long-long": 71,
+    "perform-until-exit": 63,
+    "level-78": 60,
+    "length-of": 51,
+    "call-giving": 25,
+    "cbl-routine": 25,
+    "comp-x": 22,
+    "hex-number": 8,
+    "stop-run-value": 3,
+    "chaining": 1
+   },
+   "fixes": {
+    "none": 66,
+    "safe": 582,
+    "review": 2
+   },
+   "compile": {
+    "gnucobol": {
+     "before": {
+      "ok": 155,
+      "errors": []
+     },
+     "after": {
+      "ok": 155,
+      "errors": []
+     }
+    },
+    "gcobol": {
+     "before": {
+      "ok": 27,
+      "errors": [
+       [
+        "\u2018LEVEL 78\u2019 requires \u2018-dialect mf or gnu\u2019 [-Wlevel-78]",
+        64
+       ],
+       [
+        "ANY LENGTH not valid in outermost program [-Wany-length]",
+        22
+       ],
+       [
+        "cannot pass \u2018minecraft:block\u2019 BY REFERENCE [-Wcall-literal]",
+        17
+       ]
+      ]
+     },
+     "after": {
+      "ok": 77,
+      "errors": [
+       [
+        "ANY LENGTH not valid in outermost program [-Wany-length]",
+        64
+       ],
+       [
+        "no such function: STORED-CHAR-LENGTH",
+        10
+       ],
+       [
+        "\u2018alphanumeric PICTURE with numeric USAGE\u2019 requires \u2018-dialect mf or gnu\u2019 [-Wcomp-x]",
+        2
+       ]
+      ]
+     }
+    }
+   },
+   "compiled": 155
+  },
+  {
+   "name": "AWS CardDemo",
+   "about": "a credit-card application for IBM Enterprise COBOL and CICS",
+   "repo": "https://github.com/aws-samples/aws-mainframe-modernization-carddemo",
+   "commit": "59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e",
+   "license": "Apache-2.0",
+   "files": 106,
+   "lines": 40826,
+   "with_findings": 44,
+   "rules": {
+    "exec-cics": 240,
+    "exit-alone": 112,
+    "assign-ddname": 54,
+    "length-of": 45,
+    "le-call": 43,
+    "exec-sql": 33,
+    "exec-dli": 26,
+    "operator-space": 2
+   },
+   "fixes": {
+    "none": 342,
+    "safe": 159,
+    "review": 54
+   },
+   "compile": {
+    "gnucobol": {
+     "before": {
+      "ok": 10,
+      "errors": [
+       [
+        "'EXPORT-SEQUENCE-NUM' is not defined",
+        2
+       ],
+       [
+        "unbalanced parentheses",
+        1
+       ]
+      ]
+     },
+     "after": {
+      "ok": 10,
+      "errors": [
+       [
+        "'EXPORT-SEQUENCE-NUM' is not defined",
+        2
+       ],
+       [
+        "unbalanced parentheses",
+        1
+       ]
+      ]
+     }
+    },
+    "gcobol": {
+     "before": {
+      "ok": 1,
+      "errors": [
+       [
+        "EXIT is invalid here",
+        6
+       ],
+       [
+        "\u2018missing separator space\u2019 requires \u2018-dialect mf or gnu\u2019 [-Woperator-space]",
+        2
+       ],
+       [
+        "\u2018LENGTH OF\u2019 requires \u2018-dialect ibm or mf or gnu\u2019 [-Wlength-of]",
+        2
+       ]
+      ]
+     },
+     "after": {
+      "ok": 10,
+      "errors": [
+       [
+        "line 68: EXPORT-SEQUENCE-NUM of EXPORT-OUTPUT is not defined in file description",
+        1
+       ],
+       [
+        "line 40: EXPORT-SEQUENCE-NUM of EXPORT-INPUT is not defined in file description",
+        1
+       ],
+       [
+        "DATA-ITEM 'CUST-FIRST-NAME' not found",
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "compiled": 13
+  },
+  {
+   "name": "CICS GenApp",
+   "about": "IBM's insurance sample for CICS and Db2",
+   "repo": "https://github.com/cicsdev/cics-genapp",
+   "commit": null,
+   "license": "EPL-2.0",
+   "files": 44,
+   "lines": 9399,
+   "with_findings": 31,
+   "rules": {
+    "exec-cics": 500,
+    "exec-sql": 56,
+    "cbl-options": 8,
+    "exit-alone": 5,
+    "ebcdic-literal": 2
+   },
+   "fixes": {
+    "review": 10,
+    "none": 556,
+    "safe": 5
+   },
+   "compile": {},
+   "compiled": 0
+  }
+ ]
+}

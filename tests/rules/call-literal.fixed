@@ -1,0 +1,27 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 N PIC 99 VALUE 2.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           CALL "SHOWER" USING BY CONTENT "abc" BY REFERENCE N BY
+               CONTENT "de"
+           DISPLAY N
+           CALL "SHOWER" USING BY CONTENT "xyz" BY CONTENT "04" BY
+               CONTENT "fg"
+           STOP RUN.
+       END PROGRAM PROBE.
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. SHOWER.
+       DATA DIVISION.
+       LINKAGE SECTION.
+       01 L-TEXT PIC X(3).
+       01 L-N PIC 99.
+       01 L-MORE PIC X(2).
+       PROCEDURE DIVISION USING L-TEXT L-N L-MORE.
+       MAIN-PARA.
+           DISPLAY L-TEXT L-N L-MORE
+           MOVE 7 TO L-N
+           GOBACK.
+       END PROGRAM SHOWER.

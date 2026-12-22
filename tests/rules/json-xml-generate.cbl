@@ -1,0 +1,12 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 REC.
+           05 NAME PIC X(3) VALUE "ada".
+       01 DOC PIC X(40).
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           JSON GENERATE DOC FROM REC
+           DISPLAY DOC
+           STOP RUN.
