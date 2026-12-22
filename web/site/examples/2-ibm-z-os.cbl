@@ -1,0 +1,38 @@
+       CBL TRUNC(BIN),ARITH(EXTEND)
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. ACCTRPT.
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT ACCT-FILE ASSIGN TO UT-S-ACCTIN
+               FILE STATUS IS ACCT-STATUS.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  ACCT-FILE
+           RECORDING MODE IS F
+           LABEL RECORDS ARE STANDARD
+           BLOCK CONTAINS 0 RECORDS.
+       01  ACCT-RECORD                PIC X(80).
+           EJECT
+       WORKING-STORAGE SECTION.
+       01  ACCT-STATUS                PIC X(2).
+       01  ACCT-LEN                   PIC S9(4) COMP.
+       01  ABEND-CODE                 PIC S9(9) BINARY VALUE 999.
+       01  TIMING                     PIC S9(9) BINARY VALUE 0.
+       PROCEDURE DIVISION.
+       0000-MAIN.
+           OPEN INPUT ACCT-FILE
+           IF ACCT-STATUS NOT= '00'
+               PERFORM 9999-ABEND
+           END-IF
+           MOVE LENGTH OF ACCT-RECORD TO ACCT-LEN
+           READ ACCT-FILE
+           IF ACCT-RECORD(1:1) = X'40'
+               DISPLAY 'BLANK RECORD, LENGTH ' ACCT-LEN
+           END-IF
+           CLOSE ACCT-FILE
+           GOBACK.
+       9999-ABEND.
+           DISPLAY 'ABENDING PROGRAM'
+           CALL 'CEE3ABD' USING ABEND-CODE, TIMING
+           EXIT.

@@ -52,7 +52,7 @@ PROJECTS = [
         "name": "CICS GenApp",
         "about": "IBM's insurance sample for CICS and Db2",
         "repo": "https://github.com/cicsdev/cics-genapp",
-        "commit": None,
+        "commit": "f6f3f4b2580d31b7d8dcc31ce3e3676f4cceaaaa",
         "license": "EPL-2.0",
         "free": False,
         "scan": ["base/src"],
@@ -73,7 +73,7 @@ def fetch():
         os.makedirs(d)
         git = ["git", "-C", d]
         subprocess.run([*git, "init", "-q"], check=True)
-        subprocess.run([*git, "fetch", "-q", "--depth", "1", p["repo"], p["commit"] or "HEAD"], check=True)
+        subprocess.run([*git, "fetch", "-q", "--depth", "1", p["repo"], p["commit"]], check=True)
         subprocess.run([*git, "checkout", "-q", "FETCH_HEAD"], check=True)
         head = subprocess.run([*git, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
         print(p["name"], head)

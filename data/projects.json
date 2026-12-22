@@ -177,7 +177,7 @@
    "name": "CICS GenApp",
    "about": "IBM's insurance sample for CICS and Db2",
    "repo": "https://github.com/cicsdev/cics-genapp",
-   "commit": null,
+   "commit": "f6f3f4b2580d31b7d8dcc31ce3e3676f4cceaaaa",
    "license": "EPL-2.0",
    "files": 44,
    "lines": 9399,

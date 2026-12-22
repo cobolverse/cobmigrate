@@ -84,7 +84,7 @@ impl Sink<'_> {
     ) {
         let t = &self.p.toks[i];
         // the part on the first line
-        let e = self.p.toks[i..j.max(i + 1)]
+        let e = self.p.toks[i..j.clamp(i + 1, self.p.toks.len())]
             .iter()
             .take_while(|x| x.pos.line == t.pos.line)
             .last()

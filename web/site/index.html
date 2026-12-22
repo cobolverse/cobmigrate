@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cobmigrate: is your COBOL tied to Micro Focus or IBM?</title>
+<meta name="description" content="Finds COBOL that only Micro Focus or IBM compilers take, and rewrites it in portable COBOL. Every rewrite is run through GnuCOBOL and gcobol.">
+<meta property="og:title" content="cobmigrate">
+<meta property="og:description" content="Finds COBOL that only Micro Focus or IBM compilers take, and rewrites it in portable COBOL.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cobolverse.github.io/cobmigrate/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ffc61a'/%3E%3Cpath d='M7 16h15m-7-8 8 8-8 8' fill='none' stroke='%23191a1c' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="gantry">
+  <a class="name" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h22M16 6l10 10-10 10"/></svg>cobmigrate</a>
+  <nav>
+    <a href="#inspect">Inspect</a>
+    <a href="#rules">Rules</a>
+    <a href="#projects">Real projects</a>
+    <a href="#run">Run it</a>
+    <a href="https://github.com/cobolverse/cobmigrate">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <h1>Anything to declare?</h1>
+  <p>cobmigrate finds the COBOL in your program that only Micro Focus or IBM compilers take, and rewrites it so that GnuCOBOL and gcobol take it too.</p>
+</section>
+
+<section id="inspect" aria-label="Playground">
+  <div class="tray">
+    <label>Program <select id="example"></select></label>
+    <label class="check"><input type="checkbox" id="review" checked> Rewrites that need a check</label>
+    <label class="check"><input type="checkbox" id="strict"> Anything the ISO standard lacks</label>
+  </div>
+  <div class="bench">
+    <div class="pane source">
+      <div class="editor">
+        <pre id="marks" aria-hidden="true"></pre>
+        <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="COBOL source"></textarea>
+      </div>
+    </div>
+    <div class="pane result">
+      <div id="verdict" class="channel" role="status"><span>Loading the inspector</span></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-found" aria-controls="found" aria-selected="true">Found</button>
+        <button role="tab" id="tab-fixed" aria-controls="fixed" aria-selected="false">Rewritten</button>
+        <button id="copy" hidden>Copy program</button>
+      </div>
+      <ol id="found" role="tabpanel" aria-labelledby="tab-found"></ol>
+      <pre id="fixed" role="tabpanel" aria-labelledby="tab-fixed" hidden></pre>
+    </div>
+  </div>
+  <p class="note">Runs in this page. Your program isn't sent anywhere.</p>
+</section>
+
+<section id="rules">
+  <h2>Every rule has been through both compilers</h2>
+  <p id="rules-intro"></p>
+  <div class="tray" id="filters" role="group" aria-label="Whose dialect"></div>
+  <div class="scroll"><table id="table">
+    <thead><tr><th scope="col">Construct</th><th scope="col">GnuCOBOL</th><th scope="col">gcobol</th><th scope="col">Rewrite</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+
+<section id="projects">
+  <h2>On programs people wrote</h2>
+  <p>Source files gcobol 16 compiles with no dialect option, before and after <code>cobmigrate --fix=all</code>. Nothing was edited by hand.</p>
+  <div id="project-list"></div>
+</section>
+
+<section id="run">
+  <h2>Run it on your code</h2>
+  <div class="how">
+    <div><h3>Install</h3><pre>cargo install --git https://github.com/cobolverse/cobmigrate</pre></div>
+    <div><h3>See what is there</h3><pre>cobmigrate --format summary src/
+cobmigrate -I copybooks src/INVOICE.cbl</pre></div>
+    <div><h3>Rewrite it</h3><pre>cobmigrate --diff src/      # look first
+cobmigrate --fix src/       # what is safe
+cobmigrate --fix=all src/   # and what needs a check</pre></div>
+    <div><h3>Keep it out, on GitHub</h3><pre>cobmigrate --format sarif src/ &gt; cobmigrate.sarif</pre><p>Upload the file with <code>github/codeql-action/upload-sarif</code> and findings show up on the pull request's lines.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Part of <a href="https://cobolverse.github.io/">cobolverse</a>. Built on <a href="https://cobolverse.github.io/cobfront/">cobfront</a>. MIT license. <span id="version"></span></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

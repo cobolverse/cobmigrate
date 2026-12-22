@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # the crustsmith that writes the programs for the round trip
+  CRUSTSMITH: 711e40b6ed6bfef04441ac5d06188bab3240a793
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: rustup component add rustfmt clippy
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+
+  # GnuCOBOL 3.2 and gcobol 16, from Ubuntu 26.04 (tools/in-container.sh builds the image)
+  compilers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: cargo build --release --locked
+      - name: Every rule's program and its rewrite, on both compilers, against data/evidence.json
+        run: tools/in-container.sh python3 tools/evidence.py --check
+      - name: The site's examples, rewritten, on both compilers
+        run: tools/in-container.sh python3 tools/examples.py
+      - name: 200 random programs into dialect and back
+        run: |
+          cargo install --quiet --locked --root build/crustsmith --git https://github.com/cobolverse/crustsmith --rev "$CRUSTSMITH"
+          build/crustsmith/bin/crustsmith --seed 1 --programs 200 --std cobol2014 --outdir build/fuzz
+          tools/in-container.sh python3 tools/fuzz.py build/fuzz
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: cargo build --release --locked
+      - run: tools/web/build-site.sh build/site
+      - name: The page's WebAssembly agrees with the command line
+        run: node tools/web/check-site.mjs build/site
