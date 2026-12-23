@@ -1,0 +1,12 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A BINARY-LONG-LONG VALUE 5000000000.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           DIVIDE 1000000000 INTO A
+           IF A = 5
+               DISPLAY "five"
+           END-IF
+           STOP RUN.

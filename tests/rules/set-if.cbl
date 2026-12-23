@@ -1,0 +1,14 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       78 BIG-TABLES VALUE 1.
+      $IF BIG-TABLES = 1
+       01 TBL PIC X(9) VALUE "big".
+      $ELSE
+       01 TBL PIC X(9) VALUE "small".
+      $END
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           DISPLAY TBL
+           STOP RUN.

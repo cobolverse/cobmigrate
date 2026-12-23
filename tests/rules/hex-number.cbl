@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 N PIC 9(5).
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           MOVE H"00FF" TO N
+           DISPLAY N
+           STOP RUN.

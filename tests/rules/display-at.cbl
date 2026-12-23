@@ -1,0 +1,9 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 N PIC 9.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           DISPLAY "Name:" AT 0510
+           STOP RUN.

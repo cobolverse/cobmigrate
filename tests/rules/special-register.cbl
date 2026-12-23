@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 STAMP PIC X(8).
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           MOVE CURRENT-DATE TO STAMP
+           DISPLAY "ran"
+           STOP RUN.

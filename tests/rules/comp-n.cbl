@@ -1,0 +1,12 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PROBE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 A COMP-1 VALUE 1.5.
+       01 B COMP-2 VALUE 2.25.
+       01 C PIC S9(5) COMP-3 VALUE -12.
+       01 D PIC 9(4) USAGE IS COMP-4 VALUE 9.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           DISPLAY A " " B " " C " " D
+           STOP RUN.

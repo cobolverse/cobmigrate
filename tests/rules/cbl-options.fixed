@@ -1,0 +1,7 @@
+      * CBL ARITH(EXTEND),TRUNC(BIN)
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PROBE.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           DISPLAY "ran"
+           STOP RUN.

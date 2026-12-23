@@ -1,0 +1,21 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. OLDTIMER.
+       REMARKS. COUNTS THE VOWELS IN A NAME,
+           THE WAY IT WAS DONE IN 1974.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       77  CITY       PIC X(12) VALUE "ALABAMA".
+       77  VOWELS     PIC 9(3)  VALUE ZERO.
+           SKIP2
+       PROCEDURE DIVISION.
+       COUNT-VOWELS.
+           READY TRACE.
+           EXAMINE CITY TALLYING ALL "A".
+           MOVE TALLY TO VOWELS.
+           EXHIBIT NAMED CITY VOWELS.
+           TRANSFORM CITY FROM "AB" TO "*+".
+           IF VOWELS = 4
+               DISPLAY "FOUR OF THEM: " CITY
+           OTHERWISE
+               DISPLAY "NOT FOUR".
+           STOP RUN.

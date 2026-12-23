@@ -1,0 +1,19 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PROBE.
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT F ASSIGN TO "probe.dat"
+               ORGANIZATION SEQUENTIAL.
+       I-O-CONTROL.
+           APPLY WRITE-ONLY ON F.
+       DATA DIVISION.
+       FILE SECTION.
+       FD F.
+       01 F-REC PIC X(10).
+       WORKING-STORAGE SECTION.
+       01 A PIC 9 VALUE 2.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           DISPLAY A
+           STOP RUN.
